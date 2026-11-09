@@ -66,7 +66,10 @@ Feature: Set and validate activity completion options for a Collaborate activity
 
   @javascript @_switch_window
   Scenario: Student must launch the Collaborate activity to lock the Completion options
-    Given I log in as "teacher1"
+    # The "Join session" step below goes through the local_bfnewwindow prompt, which is off by default.
+    Given the following config values are set as admin:
+      | showwarning | 1 | local_bfnewwindow |
+    And I log in as "teacher1"
     And I am on "Course 1" course homepage with editing mode on
     And I navigate to "Settings" in current page administration
     And I set the following fields to these values:
