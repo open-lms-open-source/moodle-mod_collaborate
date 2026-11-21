@@ -112,6 +112,6 @@ trait loggable {
                 $debuginfo = var_export($errorarr, true);
             }
         }
-        throw new \core\exception\moodle_exception($errorcode, 'mod_collaborate', $url, null, $debuginfo);
+        throw new \core\exception\moodle_exception($errorcode, 'mod_collaborate', $url, $a, $debuginfo);
     }
 }
