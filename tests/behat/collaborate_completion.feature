@@ -89,7 +89,7 @@ Feature: Set and validate activity completion options for a Collaborate activity
     And I am on "Course 1" course homepage
     And I follow "Test collaborate second"
     And I click on "Join session" "link"
-    And I click on "button[data-action='newwindow']" "css_element"
+    And I switch to a second window
     And I switch to the main window
     And I log out
     And I log in as "teacher1"
