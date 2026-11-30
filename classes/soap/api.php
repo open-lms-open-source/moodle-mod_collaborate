@@ -301,12 +301,7 @@ class api extends generated\SASDefaultAdapter implements api_session, api_attend
     private function el_html_session($data, $course, $sessionid = null, $groupid = null) {
         global $USER;
 
-        $sessionname = $data->name;
-        if ($groupid !== null) {
-            // Append sessionname with groupname.
-            $groupname = groups_get_group_name($groupid);
-            $sessionname .= ' ('.$groupname.')';
-        }
+        $sessionname = local::get_session_name($data->name, $groupid);
 
         // Main variables for session.
         list ($timestart, $timeend) = local::get_apitimes($data->timestart, $data->duration, 'soap');

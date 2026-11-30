@@ -320,4 +320,23 @@ class local_test extends \advanced_testcase {
         $entities = '&apos;&lt;&nbsp;&gt;&apos;';
         $this->assertEquals('\'< >\'', local::entitydecode($entities));
     }
+
+    public function test_get_session_name() {
+        $this->resetAfterTest();
+
+        $this->assertEquals('Short name', local::get_session_name('Short name'));
+
+        $longname = str_repeat('á', 300);
+        $result = local::get_session_name($longname);
+        $this->assertEquals(local::SESSIONNAME_MAXLENGTH, \core_text::strlen($result));
+        $this->assertStringEndsWith('…', $result);
+
+        $course = $this->getDataGenerator()->create_course();
+        $group = $this->getDataGenerator()->create_group(['courseid' => $course->id, 'name' => 'Group A']);
+        $result = local::get_session_name($longname, $group->id);
+        $this->assertEquals(local::SESSIONNAME_MAXLENGTH, \core_text::strlen($result));
+        $this->assertStringEndsWith('… (Group A)', $result);
+
+        $this->assertEquals('Short name (Group A)', local::get_session_name('Short name', $group->id));
+    }
 }

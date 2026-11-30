@@ -338,12 +338,7 @@ class api {
         $noenddate = local::timeend_open_ended($collaborate->timeend);
         list ($timestart, $timeend) = local::get_apitimes($collaborate->timestart, $collaborate->duration);
 
-        $sessionname = $collaborate->name;
-        if ($groupid !== null) {
-            // Append sessionname with groupname.
-            $groupname = groups_get_group_name($groupid);
-            $sessionname .= ' ('.$groupname.')';
-        }
+        $sessionname = local::get_session_name($collaborate->name, $groupid);
 
         $description = isset($collaborate->introeditor['text']) ? $collaborate->introeditor['text'] : $collaborate->intro;
 

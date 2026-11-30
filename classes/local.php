@@ -36,6 +36,38 @@ class local {
 
     const TIMEDURATIONOFCOURSE = '3000-01-01 00:00';
 
+    /** Maximum session name length accepted by the Collaborate API. */
+    const SESSIONNAME_MAXLENGTH = 255;
+
+    /**
+     * Get the session name to send to the Collaborate API, truncated to the API limit.
+     * The group suffix is kept so group sessions remain distinguishable.
+     *
+     * @param string $name
+     * @param int|null $groupid
+     * @return string
+     */
+    public static function get_session_name(string $name, ?int $groupid = null): string {
+        $suffix = $groupid !== null ? ' (' . groups_get_group_name($groupid) . ')' : '';
+        $maxlength = max(1, self::SESSIONNAME_MAXLENGTH - \core_text::strlen($suffix));
+        return self::truncate_session_name(self::truncate_session_name($name, $maxlength) . $suffix,
+            self::SESSIONNAME_MAXLENGTH);
+    }
+
+    /**
+     * Truncate a string to a maximum number of characters, ending it with an ellipsis.
+     *
+     * @param string $text
+     * @param int $maxlength
+     * @return string
+     */
+    private static function truncate_session_name(string $text, int $maxlength): string {
+        if (\core_text::strlen($text) <= $maxlength) {
+            return $text;
+        }
+        return rtrim(\core_text::substr($text, 0, $maxlength - 1)) . '…';
+    }
+
     /**
      * Get timeend from duration.
      *
